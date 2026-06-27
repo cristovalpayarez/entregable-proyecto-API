@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recetario — busca y guarda tus recetas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <span class="brand">
+        <span class="brand-mark">🍲</span>
+        Recetario
+      </span>
+      <p class="tagline">Busca un plato. Guarda el que se queda en tu cocina.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Buscador -->
+    <section class="search-card" aria-label="Buscar recetas">
+      <form id="search-form" autocomplete="off">
+        <label for="search-input" class="visually-hidden">Nombre del plato</label>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Ej: chicken, pasta, cake, curry…"
+          required
+        />
+        <button type="submit" id="search-btn">Buscar</button>
+      </form>
+      <p class="hint">La API responde en inglés — prueba con nombres de platos en ese idioma.</p>
+    </section>
+
+    <!-- Estado: cargando / error -->
+    <p id="status-msg" class="status-msg" role="status" aria-live="polite"></p>
+
+    <!-- Resultados de búsqueda -->
+    <section id="results" class="results-grid" aria-label="Resultados de búsqueda"></section>
+
+    <!-- Detalle de receta seleccionada -->
+    <section id="detail" class="detail-panel hidden" aria-label="Detalle de la receta">
+      <button id="close-detail" class="close-btn" aria-label="Cerrar detalle">✕</button>
+      <div id="detail-content"></div>
+    </section>
+
+    <!-- Favoritos guardados en el backend -->
+    <section class="favorites-section" aria-label="Recetas favoritas guardadas">
+      <div class="favorites-head">
+        <h2>Tus favoritas</h2>
+        <button id="refresh-favs" class="ghost-btn">Actualizar lista</button>
+      </div>
+      <p id="favs-status" class="status-msg" role="status" aria-live="polite"></p>
+      <ul id="favorites-list" class="favorites-list"></ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="wrap">Datos de recetas cortesía de <a href="https://www.themealdb.com" target="_blank" rel="noopener">TheMealDB</a>. Proyecto educativo.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
